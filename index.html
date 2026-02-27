@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic Programming Tools · Group D (Final page SVM only)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        /* FULL VIEWPORT COVER */
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: radial-gradient(circle at 10% 20%, #0b2b4a, #02111f);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 12px;
+        }
+
+        /* presentation wrapper */
+        .presentation-wrapper {
+            width: 100%;
+            height: 100%;
+            max-width: 1600px;
+            max-height: 900px;
+            background: rgba(0, 30, 60, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 2px solid #7dd3fc;
+            border-radius: 48px;
+            box-shadow: 0 25px 50px -8px black, 0 0 0 2px #38bdf8 inset;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* NAVIGATION */
+        .slide-nav {
+            position: relative;
+            z-index: 50;
+            display: flex;
+            flex-wrap: wrap;
+            background: #0a2a44;
+            border-bottom: 3px solid #38bdf8;
+            padding: 12px 16px;
+            gap: 6px;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .slide-btn {
+            background: transparent;
+            border: none;
+            color: #b8d1f0;
+            font-weight: 800;
+            font-size: 0.95rem;
+            padding: 10px 16px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+            letter-spacing: 0.3px;
+            border: 2px solid transparent;
+            white-space: nowrap;
+        }
+
+        .slide-btn:hover {
+            background: #1e4976;
+            color: white;
+            border-color: #7dd3fc;
+        }
+
+        .slide-btn.active {
+            background: #0ea5e9;
+            color: #02111f;
+            font-weight: 900;
+            border-color: #ffffff;
+            box-shadow: 0 6px 14px #38bdf8;
+        }
+
+        /* SLIDE SCREEN */
+        .slide-screen {
+            background: #f0f9ff;
+            padding: 25px 35px;
+            flex: 1;
+            overflow-y: auto;
+            border-radius: 36px;
+            margin: 18px;
+            box-shadow: inset 0 4px 10px #a5c9ee, 0 15px 25px -8px #00000060;
+            border: 3px solid #7dd3fc;
+            scrollbar-width: thin;
+            scrollbar-color: #0ea5e9 #b8d1f0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .slide-screen::-webkit-scrollbar {
+            width: 10px;
+        }
+        .slide-screen::-webkit-scrollbar-thumb {
+            background: #0ea5e9;
+            border-radius: 20px;
+        }
+
+        .slide {
+            display: none;
+            animation: fade 0.25s ease;
+        }
+
+        .slide.active-slide {
+            display: block;
+        }
+
+        @keyframes fade {
+            from { opacity: 0.3; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* TYPOGRAPHY */
+        h1 {
+            font-size: clamp(2.8rem, 7vw, 5rem);
+            font-weight: 900;
+            background: linear-gradient(145deg, #075985, #0284c7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 5px;
+            letter-spacing: -1px;
+            text-shadow: 3px 3px 0 #a5c9ff;
+        }
+
+        h2 {
+            font-size: clamp(2.2rem, 5vw, 3.2rem);
+            font-weight: 800;
+            color: #0369a1;
+            border-left: 14px solid #38bdf8;
+            padding-left: 24px;
+            margin: 20px 0 20px;
+            text-shadow: 1px 1px 0 white;
+        }
+
+        h3 {
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            font-weight: 800;
+            color: #0c4a6e;
+            margin-top: 20px;
+            margin-bottom: 12px;
+            text-decoration: underline #38bdf8 4px;
+        }
+
+        .subj {
+            font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+            color: #155e75;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: #b8e1ff;
+            display: inline-block;
+            padding: 8px 40px;
+            border-radius: 60px;
+            box-shadow: 0 5px 0 #0284c7;
+            border: 2px solid white;
+        }
+
+        .group-box {
+            background: linear-gradient(145deg, #7dd3fc, #38bdf8);
+            border-radius: 60px;
+            padding: 25px 35px;
+            margin: 20px 0 10px;
+            border: 5px solid white;
+            box-shadow: 0 20px 30px -8px #022c44;
+        }
+
+        .group-names {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px 35px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .group-names p {
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            font-weight: 900;
+            color: #022c44;
+            background: white;
+            padding: 15px 30px;
+            border-radius: 70px;
+            box-shadow: 0 8px 0 #0369a1, 0 10px 18px black;
+            border: 2px solid #7dd3fc;
+        }
+
+        .bullet-list {
+            list-style: none;
+        }
+
+        .bullet-list li {
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            font-weight: 700;
+            margin-bottom: 16px;
+            padding-left: 45px;
+            position: relative;
+            color: #022c44;
+            line-height: 1.4;
+        }
+
+        .bullet-list li::before {
+            content: "🔹";
+            color: #0ea5e9;
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            font-size: 2rem;
+            text-shadow: 2px 2px 0 white;
+        }
+
+        .symbol-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+            background: #1e3a5f;
+            padding: 18px;
+            border-radius: 60px;
+            border: 4px solid #7dd3fc;
+        }
+
+        .symbol-item {
+            background: #e2f0ff;
+            padding: 15px 20px;
+            border-radius: 50px;
+            font-weight: 900;
+            font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+            border-left: 12px solid #0ea5e9;
+            box-shadow: 0 6px 0 #0369a1;
+            color: #001d3d;
+            flex: 1 0 auto;
+            text-align: center;
+        }
+
+        .example-box {
+            background: #e1f0fc;
+            border: 5px solid #38bdf8;
+            border-radius: 50px;
+            padding: 20px 30px;
+            margin: 25px 0;
+            font-weight: 700;
+            font-size: clamp(1.4rem, 2.8vw, 2rem);
+            box-shadow: 0 12px 0 #0369a1;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 15px 25px -6px #022c44;
+            margin: 25px 0;
+            font-size: clamp(1.1rem, 2vw, 1.6rem);
+            border: 3px solid #7dd3fc;
+        }
+
+        th {
+            background: #075985;
+            color: #f0f9ff;
+            font-weight: 900;
+            padding: 14px 8px;
+            font-size: clamp(1.3rem, 2.2vw, 1.9rem);
+            text-transform: uppercase;
+        }
+
+        td {
+            border: 2px solid #7dd3fc;
+            padding: 12px 10px;
+            color: #022c44;
+            background: #f9fcff;
+            font-weight: 600;
+        }
+
+        .flowchart-note {
+            background: #dbeafe;
+            padding: 22px;
+            border-radius: 50px;
+            border: 6px dashed #0284c7;
+            font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+            font-weight: 700;
+        }
+
+        .footer-thanks {
+            text-align: center;
+            font-size: clamp(2.5rem, 7vw, 4.5rem);
+            font-weight: 900;
+            color: #0369a1;
+            padding: 30px 0 10px;
+            text-shadow: 4px 4px 0 #a5c9ff;
+        }
+
+        .code-block {
+            background: #022c44;
+            color: #b8e1ff;
+            padding: 22px;
+            border-radius: 40px;
+            font-family: 'Courier New', monospace;
+            font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+            font-weight: 700;
+            border: 4px solid #38bdf8;
+            line-height: 1.8;
+        }
+
+        /* LAST PAGE SVM SIGNATURE (only on slide 15) */
+        .svm-signature {
+            position: relative;
+            text-align: right;
+            margin-top: 30px;
+            padding-right: 20px;
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: #2c3e50;
+            text-shadow: 3px 3px 0 #a0c4ff, 5px 5px 10px rgba(0,0,0,0.3);
+            letter-spacing: 4px;
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            opacity: 1;
+            transform: rotate(-2deg);
+            border-top: 3px dashed #38bdf8;
+            padding-top: 20px;
+        }
+
+        .svm-signature span {
+            background: linear-gradient(145deg, #1e2b3a, #2c3e50);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 3.5rem;
+        }
+    </style>
+</head>
+<body>
+<div class="presentation-wrapper">
+    <!-- clickable tabs -->
+    <div class="slide-nav">
+        <button class="slide-btn active" data-slide="1">🏠 1.Title</button>
+        <button class="slide-btn" data-slide="2">📘 2.Program?</button>
+        <button class="slide-btn" data-slide="3">⚙️ 3.Algorithm</button>
+        <button class="slide-btn" data-slide="4">📊 4.Flowchart</button>
+        <button class="slide-btn" data-slide="5">🧮 5.Decision Table</button>
+        <button class="slide-btn" data-slide="6">📝 6.Pseudocode</button>
+        <button class="slide-btn" data-slide="7">🔢 7.Even/Odd</button>
+        <button class="slide-btn" data-slide="8">📐 8.Algorithm&Pseudo</button>
+        <button class="slide-btn" data-slide="9">🔷 9.Flowchart expl</button>
+        <button class="slide-btn" data-slide="10">✅ 10.Decision ex</button>
+        <button class="slide-btn" data-slide="11">📋 11.Comparison</button>
+        <button class="slide-btn" data-slide="12">⚖️ 12.Adv&Disadv</button>
+        <button class="slide-btn" data-slide="13">📊 13.Avg marks</button>
+        <button class="slide-btn" data-slide="14">🎯 14.Conclusion</button>
+        <button class="slide-btn" data-slide="15">🙏 15.Thank You</button>
+    </div>
+
+    <!-- slide screen -->
+    <div class="slide-screen" id="slideScreen">
+        <!-- slide 1 : TITLE + GROUP NAMES -->
+        <div class="slide active-slide" id="slide1">
+            <h1>BASIC PROGRAMMING TOOLS</h1>
+            <div class="subj">Programming Logic and Technique</div>
+            <div class="group-box">
+                <h2 style="border-left: none; text-align: center;">PRESENTATION BY:</h2>
+                <h2 style="border-left: none; text-align: center;">GROUP D</h2>
+                <div class="group-names">
+                    <p>MAYANK SUNAR</p>
+                    <p>NIRAJAN PANDEY</p>
+                    <p>NIRAJAN BAM</p>
+                    <p>SULAV SINGH</p>
+                </div>
+            </div>
+            <div style="margin-top: 30px; font-size: 1.8rem; background: #7dd3fc; padding: 15px; border-radius: 70px; text-align: center; font-weight: 900;">👉 CLICK ANY TAB ABOVE 👈</div>
+        </div>
+
+        <!-- slide 2 -->
+        <div class="slide" id="slide2">
+            <h2>WHAT IS A PROGRAM?</h2>
+            <ul class="bullet-list">
+                <li>Before building a house, architect needs <strong>BLUEPRINT</strong>.</li>
+                <li>Before coding, programmer needs a <strong>PLAN</strong>.</li>
+                <li><strong>Programming tools</strong> = design & organize thoughts before coding.</li>
+                <li>They make logic clear, find errors early, simplify communication.</li>
+            </ul>
+        </div>
+
+        <!-- slide 3 : Algorithm -->
+        <div class="slide" id="slide3">
+            <h2>2.3.1 ALGORITHM</h2>
+            <ul class="bullet-list">
+                <li><strong>Definition:</strong> step-by-step procedure, finite & logical.</li>
+                <li>Written in simple English-like language.</li>
+                <li>Clear START/END, each step simple, produces result.</li>
+            </ul>
+        </div>
+
+        <!-- slide 4 : Flowchart (BIG symbols) -->
+        <div class="slide" id="slide4">
+            <h2>2.3.2 FLOWCHART</h2>
+            <ul class="bullet-list">
+                <li><strong>Definition:</strong> pictorial / graphical representation.</li>
+                <li>Uses SYMBOLS to show flow of logic.</li>
+            </ul>
+            <div class="symbol-row">
+                <span class="symbol-item">⬭ OVAL : Start/End</span>
+                <span class="symbol-item">▱ PARALLELOGRAM : Input/Output</span>
+                <span class="symbol-item">▭ RECTANGLE : Process</span>
+                <span class="symbol-item">◇ DIAMOND : Decision</span>
+                <span class="symbol-item">→ ARROW : Flow line</span>
+            </div>
+        </div>
+
+        <!-- slide 5 : Decision Table -->
+        <div class="slide" id="slide5">
+            <h2>2.3.3 DECISION TABLE</h2>
+            <ul class="bullet-list">
+                <li>Lists all possible CONDITIONS and corresponding ACTIONS.</li>
+                <li>Perfect for complex rules / many conditions.</li>
+                <li>Structure: Condition stub, Action stub, entries.</li>
+            </ul>
+        </div>
+
+        <!-- slide 6 : Pseudocode -->
+        <div class="slide" id="slide6">
+            <h2>2.3.4 PSEUDOCODE</h2>
+            <ul class="bullet-list">
+                <li>Mix of human language and programming language.</li>
+                <li>Bridge between algorithm and actual code.</li>
+                <li>Easier to read, easily converted to any language.</li>
+            </ul>
+        </div>
+
+        <!-- slide 7 : Even/odd problem statement -->
+        <div class="slide" id="slide7">
+            <h2>EXAMPLE : EVEN OR ODD</h2>
+            <div class="example-box">
+                <p><strong>PROBLEM:</strong> Input a number → display if even or odd.</p>
+                <p>We illustrate using all four tools.</p>
+            </div>
+        </div>
+
+        <!-- slide 8 : Algorithm & Pseudocode (even/odd) -->
+        <div class="slide" id="slide8">
+            <h2>ALGORITHM & PSEUDOCODE (even/odd)</h2>
+            <h3>📌 ALGORITHM</h3>
+            <ul class="bullet-list">
+                <li>1. START</li>
+                <li>2. INPUT number → num</li>
+                <li>3. remainder = num % 2</li>
+                <li>4. IF remainder == 0 THEN PRINT "Even" ELSE PRINT "Odd"</li>
+                <li>5. END</li>
+            </ul>
+            <h3>📌 PSEUDOCODE</h3>
+            <div class="code-block">
+                BEGIN <br>
+                &nbsp;&nbsp;INPUT num <br>
+                &nbsp;&nbsp;remainder = num % 2 <br>
+                &nbsp;&nbsp;IF remainder == 0 THEN <br>
+                &nbsp;&nbsp;&nbsp;&nbsp;PRINT "Even" <br>
+                &nbsp;&nbsp;ELSE <br>
+                &nbsp;&nbsp;&nbsp;&nbsp;PRINT "Odd" <br>
+                &nbsp;&nbsp;END IF <br>
+                END
+            </div>
+        </div>
+
+        <!-- slide 9 : FLOWCHART EXPLANATION -->
+        <div class="slide" id="slide9">
+            <h2>FLOWCHART EXPLANATION (even/odd)</h2>
+            <div class="flowchart-note">
+                <ul class="bullet-list">
+                    <li><strong>⬭ OVAL START</strong> → begin</li>
+                    <li><strong>▱ PARALLELOGRAM</strong> "Input num"</li>
+                    <li><strong>▭ RECTANGLE</strong> "rem = num % 2"</li>
+                    <li><strong>◇ DIAMOND</strong> "rem == 0 ?" → Yes / No</li>
+                    <li>Yes → <strong>▱</strong> Print "Even"</li>
+                    <li>No → <strong>▱</strong> Print "Odd"</li>
+                    <li><strong>⬭ OVAL END</strong></li>
+                </ul>
+                <p style="font-size:1.9rem; margin-top:20px;">🔵 ARROWS show direction.</p>
+            </div>
+        </div>
+
+        <!-- slide 10 : DECISION TABLE even/odd -->
+        <div class="slide" id="slide10">
+            <h2>DECISION TABLE (even/odd)</h2>
+            <table>
+                <tr><th>Condition / Action</th><th>Rule 1</th><th>Rule 2</th></tr>
+                <tr><td>C1: num % 2 == 0 ?</td><td>Y</td><td>N</td></tr>
+                <tr><td>A1: Print "Even"</td><td>✅</td><td></td></tr>
+                <tr><td>A2: Print "Odd"</td><td></td><td>✅</td></tr>
+            </table>
+        </div>
+
+        <!-- slide 11 : COMPARISON TABLE -->
+        <div class="slide" id="slide11">
+            <h2>2.4 COMPARISON OF TOOLS</h2>
+            <table>
+                <tr><th>Feature</th><th>Algorithm</th><th>Flowchart</th><th>Pseudocode</th><th>Decision Table</th></tr>
+                <tr><td>Nature</td><td>Textual</td><td>Pictorial</td><td>Code-like</td><td>Tabular</td></tr>
+                <tr><td>Understanding</td><td>Easy</td><td>Very easy</td><td>Moderate</td><td>Easy (complex rules)</td></tr>
+                <tr><td>Modification</td><td>Easy</td><td>Difficult</td><td>Easy</td><td>Moderate</td></tr>
+                <tr><td>Best for</td><td>Simple logic</td><td>Showing flow</td><td>Converting to code</td><td>Many conditions</td></tr>
+            </table>
+        </div>
+
+        <!-- slide 12 : ADVANTAGES / DISADVANTAGES -->
+        <div class="slide" id="slide12">
+            <h2>2.5 ADVANTAGES & DISADVANTAGES</h2>
+            <table>
+                <tr><th>Tool</th><th>Advantages</th><th>Disadvantages</th></tr>
+                <tr><td>Algorithm</td><td>Easy, language independent</td><td>Time-consuming for large</td></tr>
+                <tr><td>Flowchart</td><td>Visual, great communication</td><td>Hard to modify, messy for large</td></tr>
+                <tr><td>Decision Table</td><td>Handles complex logic, complete</td><td>Can become huge, no sequence</td></tr>
+                <tr><td>Pseudocode</td><td>Easy translation to code</td><td>No strict standard</td></tr>
+            </table>
+        </div>
+
+        <!-- slide 13 : Average marks example -->
+        <div class="slide" id="slide13">
+            <h2>2.6 EXAMPLE : AVERAGE MARKS</h2>
+            <p style="font-size:1.9rem; font-weight:700;">Calculate average of three marks.</p>
+            <h3>📌 ALGORITHM</h3>
+            <ul class="bullet-list">
+                <li>1. START</li>
+                <li>2. INPUT sub1, sub2, sub3</li>
+                <li>3. total = sub1+sub2+sub3</li>
+                <li>4. average = total/3</li>
+                <li>5. PRINT average</li>
+                <li>6. END</li>
+            </ul>
+            <h3>📌 PSEUDOCODE</h3>
+            <div class="code-block">
+                BEGIN <br> INPUT sub1, sub2, sub3 <br> total = sub1+sub2+sub3 <br> avg = total/3 <br> PRINT avg <br> END
+            </div>
+        </div>
+
+        <!-- slide 14 : CONCLUSION -->
+        <div class="slide" id="slide14">
+            <h2>CONCLUSION</h2>
+            <ul class="bullet-list">
+                <li>Algorithms, Flowcharts, Decision Tables, Pseudocode = fundamental planning tools.</li>
+                <li>They help think logically and design before coding.</li>
+                <li>Saves time, reduces errors, makes coding smoother.</li>
+                <li>Choose tool based on problem complexity.</li>
+            </ul>
+        </div>
+
+        <!-- slide 15 : THANK YOU + SVM SIGNATURE at bottom corner -->
+        <div class="slide" id="slide15">
+            <div class="footer-thanks">
+                🙏 THANK YOU 🙏
+            </div>
+            <div style="text-align: center; font-size: 3rem; font-weight:900; margin:30px 0;">GROUP D</div>
+            <div class="group-names" style="justify-content:center;">
+                <p>MAYANK SUNAR</p>
+                <p>NIRAJAN PANDEY</p>
+                <p>NIRAJAN BAM</p>
+                <p>SULAV SINGH</p>
+            </div>
+            <p style="text-align:center; font-size:2.5rem; margin-top:50px; font-weight:800;">❓ ANY QUESTIONS ?</p>
+            
+            <!-- SVM SIGNATURE - bottom right corner, fully visible, stylish -->
+            <div class="svm-signature">
+                <span>SVM</span> ✦
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        const buttons = document.querySelectorAll('.slide-btn');
+        const slides = document.querySelectorAll('.slide');
+
+        function showSlide(slideId) {
+            slides.forEach(s => s.classList.remove('active-slide'));
+            buttons.forEach(b => b.classList.remove('active'));
+
+            const activeSlide = document.getElementById('slide' + slideId);
+            if (activeSlide) activeSlide.classList.add('active-slide');
+
+            const activeBtn = Array.from(buttons).find(btn => btn.getAttribute('data-slide') === String(slideId));
+            if (activeBtn) activeBtn.classList.add('active');
+        }
+
+        buttons.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const slideNumber = this.getAttribute('data-slide');
+                showSlide(slideNumber);
+            });
+        });
+
+        window.addEventListener('keydown', function(e) {
+            const activeBtnElem = document.querySelector('.slide-btn.active');
+            if (!activeBtnElem) return;
+            let currentSlide = parseInt(activeBtnElem.getAttribute('data-slide'), 10);
+            if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                if (currentSlide < 15) showSlide(currentSlide + 1);
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                if (currentSlide > 1) showSlide(currentSlide - 1);
+            }
+        });
+    })();
+</script>
+</body>
+</html>
